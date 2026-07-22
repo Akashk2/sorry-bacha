@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry Bacha ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4,#fbc2eb);
+}
+
+.card{
+    width:90%;
+    max-width:600px;
+    background:#fff;
+    padding:35px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+    position:relative;
+    z-index:10;
+}
+
+h1{
+    color:#e91e63;
+    margin-bottom:20px;
+}
+
+p{
+    color:#555;
+    line-height:1.8;
+    font-size:18px;
+}
+
+.buttons{
+    margin-top:30px;
+    position:relative;
+    height:80px;
+}
+
+button{
+    border:none;
+    padding:12px 28px;
+    border-radius:30px;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+#yes{
+    background:#4CAF50;
+    color:#fff;
+}
+
+#yes:hover{
+    transform:scale(1.08);
+}
+
+#no{
+    background:#f44336;
+    color:#fff;
+    position:absolute;
+    left:200px;
+}
+
+.heart{
+    position:fixed;
+    bottom:-50px;
+    pointer-events:none;
+    animation:fly 4s linear forwards;
+}
+
+@keyframes fly{
+    from{
+        transform:translateY(0) scale(.5);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120vh) scale(1.8);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+
+<h1>🥹 Sorry Bacha ❤️</h1>
+
+<p>
+Mujhse kal raat bahut badi galti ho gayi... 😔
+<br><br>
+
+Mera intention kabhi bhi tumhe hurt karna nahi tha.
+
+<br><br>
+
+Dil se <b>Sorry.</b> ❤️
+
+Bas ek baar maaf kar do na... 🥺🙏
+
+<br><br>
+
+<b>
+Agar tum mujhe maaf karna chahti ho to ❤️ Yes par click karo...
+<br><br>
+Aur No ka option waise bhi available nahi hai. 😅
+</b>
+</p>
+
+<div class="buttons">
+<button id="yes">❤️ Yes</button>
+<button id="no">❌ No</button>
+</div>
+
+</div>
+
+<script>
+
+const noBtn = document.getElementById("no");
+
+// Move NO button
+function moveButton(){
+
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 70);
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("click", moveButton);
+noBtn.addEventListener("touchstart", moveButton);
+
+// YES button
+document.getElementById("yes").addEventListener("click", function(){
+
+    document.getElementById("card").innerHTML = `
+        <h1 style="color:#e91e63;">🥹❤️ Thank You Bacha ❤️</h1>
+
+        <p style="font-size:20px;line-height:1.9;margin-top:20px;">
+
+        Tumne mujhe maaf karke mera dil halka kar diya. ❤️
+
+        <br><br>
+
+        Main promise karta hoon ki aaj ke baad kabhi bhi
+        tumhe hurt nahi karunga. 🥺🙏
+
+        <br><br>
+
+        Thank You for giving me one more chance. 🌸
+
+        <br><br>
+
+        ❤️ I Love You ❤️
+
+        </p>
+    `;
+
+    // Create hearts
+    for(let i=0;i<100;i++){
+        setTimeout(createHeart,i*70);
+    }
+
+});
+
+// Heart animation
+function createHeart(){
+
+    const heart=document.createElement("div");
+
+    heart.className="heart";
+    heart.innerHTML="❤️";
+
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(18+Math.random()*20)+"px";
+    heart.style.animationDuration=(3+Math.random()*2)+"s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },5000);
+}
+
+</script>
+
+</body>
+</html>
